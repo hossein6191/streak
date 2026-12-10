@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Permanent_Marker, Source_Serif_4, Space_Mono, Vazirmatn } from "next/font/google";
+import { Oswald, Permanent_Marker, Lora, Space_Mono, Vazirmatn } from "next/font/google";
 
 import "./globals.css";
 import { AppFrame } from "@/components/app-frame";
 import { Providers } from "@/components/providers";
 import { SITE_LINE, SITE_NAME, SITE_TAGLINE } from "@/lib/config";
 
-// Big Shoulders for the calendar's printed numbers and headings, Source Serif 4 to read, Permanent Marker for
+// Oswald for the calendar's printed numbers and headings, Lora to read, Permanent Marker for
 // what is written on the calendar by hand, Space Mono for hashes and amounts, and Vazirmatn for every Persian line.
-const shoulders = Big_Shoulders({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-shoulders", display: "swap" });
-const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-serif4", display: "swap" });
+const shoulders = Oswald({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-shoulders", display: "swap" });
+const serif = Lora({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-serif4", display: "swap" });
 const marker = Permanent_Marker({ subsets: ["latin"], weight: "400", variable: "--font-marker", display: "swap" });
 const mono = Space_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-space-mono", display: "swap" });
 const vazir = Vazirmatn({ subsets: ["arabic", "latin"], weight: ["400", "700"], variable: "--font-vazir", display: "swap" });
