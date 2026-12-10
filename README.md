@@ -61,6 +61,20 @@ pytest tests/ -q                                            # offline, scripted 
 npm ci && node tests/on_chain/smoke.mjs <owner>/<repo> <commit>   # against Studio; posts/ is read from GitHub
 ```
 
+
+## The site
+
+`web/` is the Next.js site (a wall calendar: each day a square, kept days ringed, missed days crossed out). It
+reads contract `0x5D85984aB7AD88F85C388Ff89659ef3EF7A1B696`. A demo writer, derived on the server from
+`DEMO_KEY`, signs only `deposit`, `open_streak` (its fixed garden-diary goal, with the asking visitor as the
+cause) and `check_in` with one of the fixed pages in [`posts/demo/`](posts/demo/) at a pinned commit. The
+visitor chooses which page it hands in each day: a real entry, a post off the goal, or yesterday's text under
+a new address.
+
+```bash
+cd web && npm ci && npm run build && DEMO_KEY=0x... npm start
+```
+
 ## Limits
 
 - Whoever controls the host controls the page. A cause should check that the prefix is the writer's own public blog.
