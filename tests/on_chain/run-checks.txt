@@ -1,0 +1,28 @@
+PASS  the network charges fees (Studio v0.123)  - fee deposit quoted 0.10000000000001036 GEN
+PASS  WRITER deploys contracts/streak.py  - 3 agree, 0 disagree, 2 idle  0x18bC7d70569f1Bf279b11498D5367f4A7a56807d
+PASS  WRITER deposits 0.4 GEN of credit  - 3 agree, 0 disagree, 2 idle
+PASS  CAUSE deposits 0.1 GEN of credit  - 3 agree, 0 disagree, 2 idle
+PASS  WRITER names itself as the cause: refused  - [EXPECTED] the cause is someone other than the writer: a missed day must cost the writer something
+PASS  WRITER opens K1: three one-hour days, 0.1 GEN a day, 0.3 GEN held  - 3 agree, 0 disagree, 2 idle
+PASS  STRANGER checks in for the writer: refused  - [EXPECTED] only the writer of K1 checks in
+PASS  WRITER names a page outside the prefix: refused before any fetch  - [EXPECTED] the posts of K1 are pages under https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a
+PASS  soup.html is read: not_kept NS (written to miss the goal: a dinner, not the garden)  - 3 agree, 2 disagree, 0 idle
+PASS  WRITER appeals R1: upheld, not_kept NS; the 0.025 GEN stake to the cause  - 3 agree, 1 disagree, 1 idle
+PASS  day-1.html is read: kept MS (written to keep the day)  - 3 agree, 0 disagree, 2 idle
+PASS  CAUSE settles R2 at once, waiving its appeal: day 0 kept, 0.1 GEN back to the writer  - 3 agree, 0 disagree, 2 idle
+PASS  day-1-again.html, the same text in another layout: repeat, a copy of R2  - 3 agree, 1 disagree, 1 idle
+PASS  day-2-fa.html, in Persian, is read: kept MS  - 3 agree, 1 disagree, 1 idle
+PASS  STRANGER may not settle a kept day inside its appeal window  - [EXPECTED] R4 may be appealed for another 519 seconds; until then only the cause may settle it, which waives that appeal
+PASS  STRANGER settles R4 after the window: day 1 kept  - 4 agree, 0 disagree, 1 idle
+PASS  STRANGER marks day 2 missed before it ends: refused  - [EXPECTED] day 2 of K1 runs until 1796947373, 6419 seconds from now
+PASS  STRANGER marks day 2 missed once it has ended: 0.1 GEN to the cause  - 4 agree, 0 disagree, 1 idle
+PASS  streak(K1): done, two kept, one missed, nothing held  - {"status":"done","kept":2,"missed":1,"held":"0"}
+PASS  days(): kept, kept, missed  - [[0,"kept",2],[1,"kept",2],[2,"missed",0]]
+PASS  rules(): both questions word for word  - value,questions,meanings,askings,mask,outcomes,compared,before_the_round,not_asked,appeal,money,who,sizes,limits,untrusted
+PASS  the code deployed at 0x18bC7d70569f1Bf279b11498D5367f4A7a56807d is byte for byte contracts/streak.py  - 51925 bytes, sha256 1dc6476d89be0ca8902aad1fa7917d4cf1d466604f46f7d76c007a8f2d25254e
+PASS  before the withdrawals the contract holds exactly what it owes  - 0.5 GEN held, 0.5 owed
+PASS  WRITER withdraws its 0.275 GEN of credit  - 4 agree, 0 disagree, 1 idle
+PASS  CAUSE withdraws its 0.225 GEN of credit  - 3 agree, 0 disagree, 2 idle
+PASS  STRANGER withdraws with no credit: refused  - [EXPECTED] this address holds no free credit
+PASS  the contract ends holding nothing and owing nothing  - 0 held, 0 owed
+PASS  the money table: every account moved exactly what the readings decided, less only its own fees  - WRITER -0.125 (fees 0.001072399750010574)  CAUSE 0.125 (fees 0.000283568000002469)  STRANGER 0 (fees 0.000471777250005878)

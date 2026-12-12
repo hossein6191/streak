@@ -1,0 +1,914 @@
+{
+ "steps": {
+  "deploy": {
+   "id": "deploy",
+   "who": "writer",
+   "fn": "deploy streak.py",
+   "args": [],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xfdb1c8cf9354cec253f3e317a29fc4daee27d63535e75f7f4a88cdcceb2edbe5",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "",
+     "moved": "0",
+     "fee": "79037250000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:00:52"
+    }
+   ],
+   "before": "2000000000000000000",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "address": "0x18bC7d70569f1Bf279b11498D5367f4A7a56807d",
+   "done": true
+  },
+  "deposit_writer": {
+   "id": "deposit_writer",
+   "who": "writer",
+   "fn": "deposit",
+   "args": [],
+   "value": "400000000000000000",
+   "tries": [
+    {
+     "tx": "0xf5159eeeac561e86c4ce9742956f32e87395967d056cb0de2cc1f717eb86332e",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"address\": \"0x55433774b013d323e977741ad945d7ca4c4a208d\", \"added\": \"400000000000000000\", \"credit\": \"400000000000000000\"}",
+     "moved": "-400000000000000000",
+     "fee": "78630000000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:01:33"
+    }
+   ],
+   "before": "1999920962749999177",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true,
+   "counted": true
+  },
+  "deposit_cause": {
+   "id": "deposit_cause",
+   "who": "cause",
+   "fn": "deposit",
+   "args": [],
+   "value": "100000000000000000",
+   "tries": [
+    {
+     "tx": "0xe4d9a191e22d247b0852b42821d09bb779495a9207754998ebcb78945471adab",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"address\": \"0xd9db767160bbedf01a88daf45629c44e541d4ca7\", \"added\": \"100000000000000000\", \"credit\": \"100000000000000000\"}",
+     "moved": "-100000000000000000",
+     "fee": "78630000000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:02:13"
+    }
+   ],
+   "before": "1000000000000000000",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true,
+   "counted": true
+  },
+  "openSelf": {
+   "id": "openSelf",
+   "who": "writer",
+   "fn": "open_streak",
+   "args": [
+    "A short diary entry about what I did in my garden today, at least a paragraph",
+    "https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/",
+    "3",
+    "3600",
+    "100000000000000000",
+    "200",
+    "0x55433774b013D323E977741Ad945D7ca4c4a208D"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xced621d73691ae1b251de1b23adbe3525bfa23aafdc1bf3c5da5ca45826c5e5c",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_ERROR",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "[EXPECTED] the cause is someone other than the writer: a missed day must cost the writer something",
+     "moved": "0",
+     "fee": "78628000000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:02:51"
+    }
+   ],
+   "before": "1599842332749998354",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "open": {
+   "id": "open",
+   "who": "writer",
+   "fn": "open_streak",
+   "args": [
+    "A short diary entry about what I did in my garden today, at least a paragraph",
+    "https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/",
+    "3",
+    "3600",
+    "100000000000000000",
+    "200",
+    "0xd9Db767160BbEdF01A88Daf45629c44E541D4ca7"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x31272a1ae06df59b342f1e2c12512106e2ad93192958f957aa348ecf65ac25af",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"streak\": \"K1\", \"days\": 3, \"day_seconds\": 3600, \"stake\": \"100000000000000000\", \"held\": \"300000000000000000\", \"started_at\": 1796936573, \"ends_at\": 1796947373, \"credit\": \"100000000000000000\"}",
+     "moved": "0",
+     "fee": "78637750000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:03:27"
+    }
+   ],
+   "before": "1599763704749997531",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true,
+   "counted": true
+  },
+  "checkStranger": {
+   "id": "checkStranger",
+   "who": "stranger",
+   "fn": "check_in",
+   "args": [
+    "K1",
+    "https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/day-1.html"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xe8020719791f6cdd567fc5d6fe9675090ee2a50e6eb5a26f4234fe019ff79ea3",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_ERROR",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "[EXPECTED] only the writer of K1 checks in",
+     "moved": "0",
+     "fee": "78628000000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:04:06"
+    }
+   ],
+   "before": "1000000000000000000",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "checkOutside": {
+   "id": "checkOutside",
+   "who": "writer",
+   "fn": "check_in",
+   "args": [
+    "K1",
+    "https://example.com/garden/day-1.html"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x4481354a3efd6551ef91d6879f523a731d643af17ebb7b400cc3b663f3b8c7fd",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_ERROR",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "[EXPECTED] the posts of K1 are pages under https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/",
+     "moved": "0",
+     "fee": "78628000000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:04:44"
+    }
+   ],
+   "before": "1599685066999996708",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "checkSoup": {
+   "id": "checkSoup",
+   "who": "writer",
+   "fn": "check_in",
+   "args": [
+    "K1",
+    "https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/soup.html"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xa9b011d9e08e5d11e27fbaf29ebdfdd0a473762d759bb4fb7b224d36b5e7a032",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 2,
+      "idle": 0
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"streak\": \"K1\", \"day\": 0, \"reading\": \"R1\", \"outcome\": \"not_kept\", \"mask\": \"NS\", \"fp\": \"efffeb11ee46e40d3b3bc0979c75bf035b8a6f830b0be6e8b38457f471cfa0c7\", \"copy_of\": \"\", \"state\": \"pending\", \"appeal_end\": 1796937286, \"may_appeal\": \"the writer\", \"tries\": 1, \"why\": \"in both orders the page does not meet the goal, or holds filler: the day stays open, and the writer may name another page while it lasts\"}",
+     "moved": "0",
+     "fee": "78966750000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:05:35"
+    }
+   ],
+   "before": "1599606438999995885",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "appealSoup": {
+   "id": "appealSoup",
+   "who": "writer",
+   "fn": "appeal",
+   "args": [
+    "R1",
+    "The vegetables in the soup came from the garden, so it is a garden entry."
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x6f607eaea95572ad6e986f93208fd7ee050aa37cecb382e5579f77d6f68fa570",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 1,
+      "idle": 1
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"reading\": \"R1\", \"appellant\": \"0x55433774b013d323e977741ad945d7ca4c4a208d\", \"mask\": \"NS\", \"appeal_outcome\": \"not_kept\", \"result\": \"upheld\", \"stake_to\": \"0xd9db767160bbedf01a88daf45629c44e541d4ca7\", \"final\": \"not_kept\", \"day\": 0, \"day_status\": \"open\", \"credit\": \"75000000000000000\"}",
+     "moved": "0",
+     "fee": "78961500000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:06:44"
+    }
+   ],
+   "before": "1599527472249995062",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true,
+   "counted": true
+  },
+  "checkDay1": {
+   "id": "checkDay1",
+   "who": "writer",
+   "fn": "check_in",
+   "args": [
+    "K1",
+    "https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/day-1.html"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x6dcdb569fc2831d6ece7c36c6873fb56f6b86777d63ad468d709ed4480391678",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"streak\": \"K1\", \"day\": 0, \"reading\": \"R2\", \"outcome\": \"kept\", \"mask\": \"MS\", \"fp\": \"196dfbd3e9003113edac5eb1c24f9ea2b1098095da9d609916747bdbd1a52ba4\", \"copy_of\": \"\", \"state\": \"pending\", \"appeal_end\": 1796937406, \"may_appeal\": \"the cause\", \"tries\": 2, \"why\": \"in both orders the page holds real writing that meets the goal: the day is kept once the appeal window closes, and its stake comes back\"}",
+     "moved": "0",
+     "fee": "78966750000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:07:55"
+    }
+   ],
+   "before": "1599448510749994239",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "settleDay1": {
+   "id": "settleDay1",
+   "who": "cause",
+   "fn": "settle",
+   "args": [
+    "R2"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xa6926701aa296d36c0b4f906f472fe054cffb77b00d2e763a023189679d48f2e",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"reading\": \"R2\", \"final\": \"kept\", \"settled_by\": \"waived\", \"day\": 0, \"day_status\": \"kept\", \"kept\": 1, \"status\": \"running\"}",
+     "moved": "0",
+     "fee": "78632500000823",
+     "fee_quote": "100000000000010352",
+     "at": "21:08:41"
+    }
+   ],
+   "before": "899921369999999177",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true,
+   "counted": true
+  },
+  "checkAgain": {
+   "id": "checkAgain",
+   "who": "writer",
+   "fn": "check_in",
+   "args": [
+    "K1",
+    "https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/day-1-again.html"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x18316944e648675cef4d58a6e50dae7e4bd9d77b279416ad01900ecd7b3303dc",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 1,
+      "idle": 1
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"streak\": \"K1\", \"day\": 1, \"reading\": \"R3\", \"outcome\": \"repeat\", \"mask\": \"MS\", \"fp\": \"196dfbd3e9003113edac5eb1c24f9ea2b1098095da9d609916747bdbd1a52ba4\", \"copy_of\": \"R2\", \"state\": \"settled\", \"appeal_end\": 0, \"may_appeal\": \"\", \"tries\": 1, \"why\": \"the page reads exactly as a page this streak already read: it is not a new post, and nothing was asked\"}",
+     "moved": "0",
+     "fee": "157818750001584",
+     "fee_quote": "100000000000010352",
+     "at": "22:04:49"
+    }
+   ],
+   "before": "1599369543999993416",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "checkFa": {
+   "id": "checkFa",
+   "who": "writer",
+   "fn": "check_in",
+   "args": [
+    "K1",
+    "https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/day-2-fa.html"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x71395ed936eff96122920ab301ba8e1f910c2b039504d2994630f158c1dcfbca",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 1,
+      "idle": 1
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"streak\": \"K1\", \"day\": 1, \"reading\": \"R4\", \"outcome\": \"kept\", \"mask\": \"MS\", \"fp\": \"a48e6538f1bbd980593735125047789809ff021ac90278fce84a3b742c13feb6\", \"copy_of\": \"\", \"state\": \"pending\", \"appeal_end\": 1796940892, \"may_appeal\": \"the cause\", \"tries\": 2, \"why\": \"in both orders the page holds real writing that meets the goal: the day is kept once the appeal window closes, and its stake comes back\"}",
+     "moved": "0",
+     "fee": "157819500001348",
+     "fee_quote": "100000000000010352",
+     "at": "22:06:11"
+    }
+   ],
+   "before": "1599211725249991832",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "settleFaEarly": {
+   "id": "settleFaEarly",
+   "who": "stranger",
+   "fn": "settle",
+   "args": [
+    "R4"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xe9e3a38c1d9f768cdcedfcc1cd117e2bf53935a3535613b890bae62e16eef43d",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_ERROR",
+     "votes": {
+      "agree": 4,
+      "disagree": 0,
+      "idle": 1
+     },
+     "applied": true,
+     "msg": "[EXPECTED] R4 may be appealed for another 519 seconds; until then only the cause may settle it, which waives that appeal",
+     "moved": "0",
+     "fee": "78628000001058",
+     "fee_quote": "100000000000010352",
+     "at": "22:06:47"
+    }
+   ],
+   "before": "999921371999999177",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "settleFa": {
+   "id": "settleFa",
+   "who": "stranger",
+   "fn": "settle",
+   "args": [
+    "R4"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xaa672c098c22d31295097d9a1dbc8014b33dad07b1edd266b421ec7d8b1870f7",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 4,
+      "disagree": 0,
+      "idle": 1
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"reading\": \"R4\", \"final\": \"kept\", \"settled_by\": \"window\", \"day\": 1, \"day_status\": \"kept\", \"kept\": 2, \"status\": \"running\"}",
+     "moved": "0",
+     "fee": "78632500001058",
+     "fee_quote": "100000000000010352",
+     "at": "22:15:52"
+    }
+   ],
+   "before": "999842743999998119",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true,
+   "counted": true
+  },
+  "missEarly": {
+   "id": "missEarly",
+   "who": "stranger",
+   "fn": "miss",
+   "args": [
+    "K1",
+    "2"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x27303ce750680cd8ff418a2430eacd6d3d9547142030577b5f17dcc25d9816e8",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_ERROR",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "[EXPECTED] day 2 of K1 runs until 1796947373, 6419 seconds from now",
+     "moved": "0",
+     "fee": "78628000000823",
+     "fee_quote": "100000000000010352",
+     "at": "22:16:33"
+    }
+   ],
+   "before": "999764111499997061",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "miss2": {
+   "id": "miss2",
+   "who": "stranger",
+   "fn": "miss",
+   "args": [
+    "K1",
+    "2"
+   ],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xae3f3d4d90272d75cebf76cde3fb7248cdc123f7efdf1ae951960f680a396ef4",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 4,
+      "disagree": 0,
+      "idle": 1
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"streak\": \"K1\", \"day\": 2, \"status\": \"missed\", \"to_cause\": \"100000000000000000\", \"cause\": \"0xd9db767160bbedf01a88daf45629c44e541d4ca7\", \"streak_status\": \"done\"}",
+     "moved": "0",
+     "fee": "78632750001058",
+     "fee_quote": "100000000000010352",
+     "at": "08:52:47"
+    }
+   ],
+   "before": "999685483499996238",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true,
+   "counted": true
+  },
+  "withdraw_writer": {
+   "id": "withdraw_writer",
+   "who": "writer",
+   "fn": "withdraw",
+   "args": [],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0xf8fda8a54fc3cb88cbe5dc1296e734e28a9e23f112a9d2f615a82fa50eee238b",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 4,
+      "disagree": 0,
+      "idle": 1
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"address\": \"0x55433774b013d323e977741ad945d7ca4c4a208d\", \"withdrawn\": \"275000000000000000\", \"credit\": \"0\"}",
+     "moved": "275000000000000000",
+     "fee": "126305500001058",
+     "fee_quote": "100000000000010352",
+     "at": "08:53:36"
+    }
+   ],
+   "before": "1599053905749990484",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "withdraw_cause": {
+   "id": "withdraw_cause",
+   "who": "cause",
+   "fn": "withdraw",
+   "args": [],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x074bec347681970549b775213632f480e5ac8edc7333f8be3c56c8a739056f18",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_RETURN",
+     "votes": {
+      "agree": 3,
+      "disagree": 0,
+      "idle": 2
+     },
+     "applied": true,
+     "msg": "{\"ok\": true, \"address\": \"0xd9db767160bbedf01a88daf45629c44e541d4ca7\", \"withdrawn\": \"225000000000000000\", \"credit\": \"0\"}",
+     "moved": "225000000000000000",
+     "fee": "126305500000823",
+     "fee_quote": "100000000000010352",
+     "at": "08:55:15"
+    }
+   ],
+   "before": "899842737499998354",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  },
+  "withdraw_stranger": {
+   "id": "withdraw_stranger",
+   "who": "stranger",
+   "fn": "withdraw",
+   "args": [],
+   "value": "0",
+   "tries": [
+    {
+     "tx": "0x085bd739f01d3962e9cdde399e3f9e67188a5d8e64ba31e5040b0ab1adc9af59",
+     "status": "FINALIZED",
+     "result": "MAJORITY_AGREE",
+     "exec": "FINISHED_WITH_ERROR",
+     "votes": {
+      "agree": 4,
+      "disagree": 0,
+      "idle": 1
+     },
+     "applied": true,
+     "msg": "[EXPECTED] this address holds no free credit",
+     "moved": "0",
+     "fee": "78628000001058",
+     "fee_quote": "100000000000010352",
+     "at": "08:55:55"
+    }
+   ],
+   "before": "999606850749995180",
+   "fee_quote": "100000000000010352",
+   "pending": null,
+   "done": true
+  }
+ },
+ "views": {
+  "streak": {
+   "fn": "streak",
+   "args": [
+    "K1"
+   ],
+   "at": "08:52:47",
+   "out": {
+    "streak": "K1",
+    "writer": "0x55433774b013d323e977741ad945d7ca4c4a208d",
+    "cause": "0xd9db767160bbedf01a88daf45629c44e541d4ca7",
+    "goal": "A short diary entry about what I did in my garden today, at least a paragraph",
+    "posts_prefix": "https://raw.githubusercontent.com/hossein6191/streak/be89137ee07cab4a68122c2a53b53fc1f090fcb1/posts/",
+    "days": 3,
+    "day_seconds": 3600,
+    "stake": "100000000000000000",
+    "min_chars": 200,
+    "started_at": 1796936573,
+    "ends_at": 1796947373,
+    "today": -1,
+    "held": "0",
+    "kept": 2,
+    "missed": 1,
+    "status": "done",
+    "now": 1797065567
+   }
+  },
+  "days": {
+   "fn": "days",
+   "args": [
+    "K1",
+    0,
+    5
+   ],
+   "at": "08:52:48",
+   "out": {
+    "streak": "K1",
+    "total": 3,
+    "offset": 0,
+    "rows": [
+     {
+      "day": 0,
+      "status": "kept",
+      "tries": 2,
+      "reading": "R2",
+      "starts_at": 1796936573,
+      "ends_at": 1796940173
+     },
+     {
+      "day": 1,
+      "status": "kept",
+      "tries": 2,
+      "reading": "R4",
+      "starts_at": 1796940173,
+      "ends_at": 1796943773
+     },
+     {
+      "day": 2,
+      "status": "missed",
+      "tries": 0,
+      "reading": "",
+      "starts_at": 1796943773,
+      "ends_at": 1796947373
+     }
+    ],
+    "now": 1797065570
+   }
+  },
+  "rules": {
+   "fn": "rules",
+   "args": [],
+   "at": "08:52:51",
+   "out": {
+    "value": "{\"mask\": \"<goal><substance>\", \"fp\": \"<the sha256 of the page text>\"}",
+    "questions": {
+     "goal": "Does the PAGE hold a piece of writing that meets the GOAL? Answer met, not_met or unclear.",
+     "substance": "Is the writing on the PAGE real prose written as a post, rather than filler? Answer substantive, filler or unclear."
+    },
+    "meanings": {
+     "goal": "met means the post on the PAGE is the kind of writing the GOAL describes, on the subject it names, and at least as much of it as the GOAL asks for. not_met means the PAGE holds no such post: it is on another subject, or is another kind of writing, or is clearly less than the GOAL asks for. unclear means the blocks do not let you decide.",
+     "substance": "substantive means the post is connected sentences that say something, as a person writes them for readers. filler means the post is mostly repeated text, a placeholder, a list of links or words, text pasted to reach a length, or a few sentences padded with any of these. unclear means the blocks do not let you decide."
+    },
+    "askings": [
+     "1, GOAL then PAGE: Does the PAGE hold a piece of writing that meets the GOAL? Answer met, not_met or unclear.",
+     "2, PAGE then GOAL: Does the PAGE hold a piece of writing that meets the GOAL? Answer met, not_met or unclear.",
+     "3, GOAL then PAGE: Is the writing on the PAGE real prose written as a post, rather than filler? Answer substantive, filler or unclear.",
+     "4, PAGE then GOAL: Is the writing on the PAGE real prose written as a post, rather than filler? Answer substantive, filler or unclear."
+    ],
+    "mask": {
+     "M": "met in both orders",
+     "N": "not_met in both orders",
+     "S": "substantive in both orders",
+     "F": "filler in both orders",
+     "U": "anything else, an unreadable answer included"
+    },
+    "outcomes": {
+     "kept": "MS",
+     "not_kept": "N in the first letter or F in the second",
+     "unclear": "anything else",
+     "repeat": "page text this streak already read; nothing asked"
+    },
+    "compared": "the whole value, mask and fp, by exact equality; every validator fetches the page and makes every asking itself inside one consensus block, disagrees if its own rerun raises, agrees with a failed leader only to fail the same way, and never with a model failure",
+    "before_the_round": "the address is under the streak's prefix and not read before for this streak; the page's visible text is at least the writer's minimum and at most 6000 characters",
+    "not_asked": "the model reads the goal, the page text and an appellant's reason, nothing else: no address, no amount, no day number, no clock",
+    "appeal": "within 600 seconds of a kept or not-kept reading: the cause appeals kept, the writer not kept, staking a quarter day's stake; the page must read as it did",
+    "money": {
+     "open_streak": "the stake for every day, held from the writer's credit",
+     "kept": "the day's stake back to the writer once settled",
+     "not_kept": "nothing moves; the day stays open while it lasts",
+     "miss": "after a day ends unkept, anyone: the day's stake to the cause",
+     "appeal": "overturned: the stake back to the appellant; upheld: to the other side",
+     "deposit": "anyone, to its own credit; never raises",
+     "withdraw": "anyone, all of its own free credit"
+    },
+    "who": {
+     "open_streak": "anyone; the sender is the writer and the cause is someone else",
+     "check_in": "the writer, during the day, at most 3 readings a day",
+     "appeal": "the cause a kept reading, the writer a not-kept one, once, within the window",
+     "settle": "anyone after the window; before it the side that could appeal",
+     "miss": "anyone, once the day has ended"
+    },
+    "sizes": {
+     "stake_atto": [
+      "10000000000000000",
+      "10000000000000000000"
+     ],
+     "days": [
+      1,
+      60
+     ],
+     "day_seconds": [
+      3600,
+      86400
+     ],
+     "min_chars": [
+      200,
+      4000
+     ],
+     "goal": [
+      10,
+      200
+     ],
+     "reason": [
+      10,
+      300
+     ],
+     "appeal_window_seconds": 600,
+     "tries_per_day": 3,
+     "page_chars": 6000
+    },
+    "limits": [
+     "the writer names the prefix; a writer who owns the host owns the page, so a cause that cares checks the prefix is the writer's own public blog or folder",
+     "a post is counted on the day it is checked in, not on the date it shows: a writer may publish ahead",
+     "text only, and at most 6000 characters of it",
+     "a page must read the same for every validator: pages that change between fetches store nothing",
+     "the network judges whether a post meets the goal, never whether it is good or true"
+    ],
+    "untrusted": "the goal and the reason are one line with no control or direction characters; they and the page text are fenced (angle brackets and look-alikes become round brackets) between delimiter lines tagged with the start of the sha256 of their own fenced text"
+   }
+  }
+ },
+ "order": [
+  "deploy",
+  "deposit_writer",
+  "deposit_cause",
+  "openSelf",
+  "open",
+  "checkStranger",
+  "checkOutside",
+  "checkSoup",
+  "appealSoup",
+  "checkDay1",
+  "settleDay1",
+  "checkAgain",
+  "checkFa",
+  "settleFaEarly",
+  "settleFa",
+  "missEarly",
+  "miss2",
+  "withdraw_writer",
+  "withdraw_cause",
+  "withdraw_stranger"
+ ],
+ "ids": {
+  "K": "K1",
+  "start": 1796936573,
+  "R_soup": "R1",
+  "day0kept": false,
+  "R1": "R2",
+  "R_fa": "R4",
+  "R_fa_end": 1796940892
+ },
+ "source_sha256": "1dc6476d89be0ca8902aad1fa7917d4cf1d466604f46f7d76c007a8f2d25254e",
+ "commit": "be89137ee07cab4a68122c2a53b53fc1f090fcb1",
+ "repo": "hossein6191/streak",
+ "accounts": {
+  "writer": "0x55433774b013D323E977741Ad945D7ca4c4a208D",
+  "cause": "0xd9Db767160BbEdF01A88Daf45629c44E541D4ca7",
+  "stranger": "0xeEB27a9643A712Cb413ED13227421638aD9aa2B0"
+ },
+ "funded": {
+  "writer": "2000000000000000000",
+  "cause": "1000000000000000000",
+  "stranger": "1000000000000000000"
+ },
+ "start": {
+  "writer": "2000000000000000000",
+  "cause": "1000000000000000000",
+  "stranger": "1000000000000000000"
+ },
+ "started": "2026-12-10T21:00:15.812Z",
+ "contract": "0x18bC7d70569f1Bf279b11498D5367f4A7a56807d",
+ "credit": {
+  "writer": "275000000000000000",
+  "cause": "225000000000000000",
+  "stranger": "0"
+ },
+ "code": {
+  "address": "0x18bC7d70569f1Bf279b11498D5367f4A7a56807d",
+  "bytes": 51925,
+  "sha256": "1dc6476d89be0ca8902aad1fa7917d4cf1d466604f46f7d76c007a8f2d25254e",
+  "identical": true
+ },
+ "end": {
+  "writer": "1873927600249989426",
+  "cause": "1124716431999997531",
+  "stranger": "999528222749994122"
+ },
+ "ended": "2026-12-12T08:55:58.149Z",
+ "money": {
+  "writer": {
+   "moved": "-125000000000000000",
+   "want": "-125000000000000000",
+   "fees": "1072399750010574",
+   "net": "-126072399750010574"
+  },
+  "cause": {
+   "moved": "125000000000000000",
+   "want": "125000000000000000",
+   "fees": "283568000002469",
+   "net": "124716431999997531"
+  },
+  "stranger": {
+   "moved": "0",
+   "want": "0",
+   "fees": "471777250005878",
+   "net": "-471777250005878"
+  }
+ },
+ "checks": {
+  "pass": 28,
+  "fail": 0
+ }
+}

@@ -62,6 +62,18 @@ npm ci && node tests/on_chain/smoke.mjs <owner>/<repo> <commit>   # against Stud
 ```
 
 
+### The on-chain run
+
+One run of `tests/on_chain/smoke.mjs` on Studio (chain 61999), contract
+`0x18bC7d70569f1Bf279b11498D5367f4A7a56807d`: 28 checks, 0 failed
+([run-checks.txt](tests/on_chain/run-checks.txt), every transaction in
+[run-record.json](tests/on_chain/run-record.json)). A post about dinner read
+`NS`, not kept, and the writer's appeal was upheld; a garden entry read `MS`
+and kept its day; the same text under a second address was a repeat; a Persian
+entry read `MS`; the day with no post was marked missed and its stake went to
+the cause. The script was stopped while waiting for the last day to end and
+resumed from its state file. The contract ended holding and owing nothing.
+
 ## The site
 
 `web/` is the Next.js site (a wall calendar: each day a square, kept days ringed, missed days crossed out). It
