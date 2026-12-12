@@ -89,7 +89,7 @@ export function StreakView({ id }: { id: string }) {
         </div>
       </div>
 
-      <GuideBox className="mt-6" title={s.today >= 0 ? `Today: day ${s.today + 1}` : "After the last day"} guide={todayGuide(s, today, current, now, me)} />
+      <GuideBox className="mt-6" title={s.today >= 0 ? `Today: day ${s.today + 1}` : "After the last day"} guide={todayGuide(s, today, current, now, me, isDemo)} />
 
       <SignState signing={tx.signing} error={tx.error} />
       {tx.hash && tx.call && <TxWells hash={tx.hash} label={tx.call.label} kind={tx.call.judged ? "read" : "plain"} stake={tx.call.stake} onDone={tx.onDone} />}

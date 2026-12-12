@@ -39,7 +39,7 @@ export function sendingGuide(kind: SendKind, stake = "0"): Guide {
 }
 
 /** What today of a streak waits for, from the point of view of `me` (writer, cause or anyone). */
-export function todayGuide(k: Streak, today: Day | null, current: Reading | null, now: number, me: string): Guide {
+export function todayGuide(k: Streak, today: Day | null, current: Reading | null, now: number, me: string, demo = false): Guide {
   const role = me === k.writer ? "writer" : me === k.cause ? "cause" : "visitor";
   const stake = gen(k.stake);
   if (k.status === "done")
@@ -57,7 +57,7 @@ export function todayGuide(k: Streak, today: Day | null, current: Reading | null
     return {
       now: `Day ${k.today + 1} of ${k.days} is open and waits for the writer's post.`,
       time: `The day ends in ${left}, by the chain's clock.`,
-      need: role === "writer" ? `Yes: publish today's post under the prefix and name its address below. ${3 - today.tries} reading${3 - today.tries === 1 ? "" : "s"} left today.` : "Nothing; the writer acts.",
+      need: role === "writer" ? `Yes: publish today's post under the prefix and name its address below. ${3 - today.tries} reading${3 - today.tries === 1 ? "" : "s"} left today.` : demo ? "Yes, to move it along: choose below what the demo writer hands in today. Or leave it, and the day ends as missed." : "Nothing; the writer acts.",
       leave: LEAVE,
       money: `Today's ${stake} is held. If no post is kept before the day ends, it goes to the cause.`,
     };
