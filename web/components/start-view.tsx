@@ -12,6 +12,10 @@ import { CreditBox, useCredit } from "@/components/credit-box";
 import { SignState, TxWells } from "@/components/tx-wells";
 import { useTx } from "@/components/use-tx";
 import { useWallet } from "@/components/wallet";
+import { useRead } from "@/components/hooks";
+import { readDemoStatus } from "@/lib/demo-client";
+import { DEMO_DAY_SECONDS, DEMO_DAYS, DEMO_GOAL, DEMO_MIN_CHARS, DEMO_PREFIX } from "@/lib/demo-script";
+import { GOALS } from "@/lib/samples";
 import { gen, isAddress, parseGen } from "@/lib/format";
 import { GOAL_MAX, GOAL_MIN, prefixProblem, textProblem } from "@/lib/rules";
 
@@ -37,6 +41,17 @@ export function StartView() {
     const id = s.result && typeof s.result === "object" ? String((s.result as Record<string, unknown>).streak ?? "") : "";
     if (/^K\d+$/.test(id)) router.push(`/streak/${id}`);
   });
+  const demo = useRead(() => readDemoStatus(), []);
+  const writer = demo.data?.writer ?? "";
+  function fillExample() {
+    setGoal(DEMO_GOAL);
+    setPrefix(DEMO_PREFIX);
+    setDays(String(DEMO_DAYS));
+    setLen(DEMO_DAY_SECONDS);
+    setStake("0.05");
+    setChars(String(DEMO_MIN_CHARS));
+    if (writer) setCause(writer);
+  }
   const n = Number(days);
   const st = parseGen(stake);
   const c = Number(chars);
@@ -64,6 +79,25 @@ export function StartView() {
             void tx.start({ fn: "open_streak", args: [goal.trim(), prefix, n, len, st, c, cause.trim().toLowerCase()], label: `Start “${goal.trim()}”` });
           }}
         >
+          <div className="slip px-4 py-3">
+            <p className="form-label text-red">No blog yet? Try it with our example posts</p>
+            <p className="mt-1 text-[14.5px] text-ink-2">
+              Fills the whole form: a 3-day garden diary with one-hour days, posts already published for each day, and the site&apos;s demo account as the cause. You sign everything yourself, as the writer.
+            </p>
+            <Button size="sm" variant="black" className="mt-2" onClick={fillExample}>
+              Fill in the example
+            </Button>
+          </div>
+          <div>
+            <p className="form-label">Or start from a goal</p>
+            <div className="mt-1 flex flex-wrap gap-2">
+              {GOALS.map((x) => (
+                <Button key={x.label} size="sm" variant="plain" onClick={() => setGoal(x.goal)}>
+                  <span dir="auto">{x.label}</span>
+                </Button>
+              ))}
+            </div>
+          </div>
           <label className="grid gap-1">
             <span className="form-label">The goal, one line, any language</span>
             <input dir="auto" className="field" value={goal} onChange={(e) => setGoal(e.target.value)} maxLength={GOAL_MAX} placeholder="300 words of my novel's next chapter" />

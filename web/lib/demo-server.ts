@@ -175,7 +175,9 @@ export async function postFor(rawStreak: unknown, rawChoice: unknown): Promise<S
   if (day.tries >= 3) return no(409, `day ${k.today} has had its three readings`);
   const url = postUrl(choice, k.today);
   if (!url) return no(409, "there is no yesterday on day 0; choose another post");
-  if ((await readReadings(id, { fresh: true })).some((r) => r.url === url)) return no(409, "that post was already handed in for this streak; a page counts once");
+  const read = (await readReadings(id, { fresh: true })).map((r) => r.url);
+  if (read.includes(url)) return no(409, "that post was already handed in for this streak; a page counts once");
+  if (choice === "again" && !read.includes(postUrl("garden", k.today - 1))) return no(409, "yesterday's garden entry was never read, so there is nothing to repeat; choose another post");
   const lim = limiter.attempt("post:" + id, Date.now());
   if (!lim.ok) return no(429, `the demo writer was asked a moment ago; try again in ${lim.retryAfter} s`, lim.retryAfter);
   if (await stillMoving()) return no(409, "the demo writer is still waiting for its last transaction to be final; try again in a few seconds", 10);

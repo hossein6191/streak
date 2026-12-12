@@ -16,9 +16,10 @@ import { useTx } from "@/components/use-tx";
 import { useWallet } from "@/components/wallet";
 import { addressUrl, readDays, readReadings, readStreak, type Call } from "@/lib/chain";
 import { askPost, readDemoStatus } from "@/lib/demo-client";
-import { CHOICES, isDemoStreak, postUrl, type Choice } from "@/lib/demo-script";
+import { DEMO_PREFIX, isDemoStreak, type Choice } from "@/lib/demo-script";
 import { gen, short, span } from "@/lib/format";
 import { todayGuide } from "@/lib/guide";
+import { examplePages, REASONS } from "@/lib/samples";
 import { readMask, type Day, type Reading, type Streak } from "@/lib/parse";
 import { checkReason, REASON_MAX, urlProblem } from "@/lib/rules";
 
@@ -93,7 +94,7 @@ export function StreakView({ id }: { id: string }) {
       <SignState signing={tx.signing} error={tx.error} />
       {tx.hash && tx.call && <TxWells hash={tx.hash} label={tx.call.label} kind={tx.call.judged ? "read" : "plain"} stake={tx.call.stake} onDone={tx.onDone} />}
 
-      {role === "writer" && today?.status === "open" && s.status === "running" && <CheckIn s={s} send={send} busy={tx.signing} />}
+      {role === "writer" && today?.status === "open" && s.status === "running" && <CheckIn s={s} readings={all} send={send} busy={tx.signing} />}
       {isDemo && today?.status === "open" && s.status === "running" && <DemoPost s={s} readings={all} track={tx.track} />}
       <MissDays s={s} rows={rows} now={now} send={send} busy={tx.signing} />
 
@@ -125,7 +126,7 @@ function DaySquare({ d, today, now }: { d: Day; today: number; now: number }) {
   );
 }
 
-function CheckIn({ s, send, busy }: { s: Streak; send: (c: Call) => void; busy: boolean }) {
+function CheckIn({ s, readings, send, busy }: { s: Streak; readings: Reading[]; send: (c: Call) => void; busy: boolean }) {
   const w = useWallet();
   const [url, setUrl] = React.useState(s.prefix);
   const problem = urlProblem(url, s.prefix);
@@ -137,6 +138,27 @@ function CheckIn({ s, send, busy }: { s: Streak; send: (c: Call) => void; busy: 
         if (!problem) send({ fn: "check_in", args: [s.id, url.trim()], label: `Today's post for ${s.id}`, judged: true });
       }}
     >
+      {s.prefix === DEMO_PREFIX && (
+        <div className="slip mb-4 px-4 py-3">
+          <p className="form-label text-red">Example posts for today</p>
+          <p className="mt-1 text-[14.5px] text-ink-2">This streak uses the site&apos;s example posts. Press one to fill in its address, then hand it in.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            {examplePages(s.today, new Set(readings.map((x) => x.url))).map((x) => (
+              <div key={x.key} className="border border-grid p-2">
+                <Button size="sm" variant="plain" block disabled={!x.ready} onClick={() => setUrl(x.url)}>
+                  {x.label}
+                </Button>
+                <p className="mt-1 text-[13px] text-ink-3">{x.note}</p>
+                {x.url && (
+                  <a className="link text-[13px]" href={x.url} target="_blank" rel="noreferrer">
+                    open the page
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <label className="form-label" htmlFor="url">
         Today&apos;s post: its public address
       </label>
@@ -168,23 +190,19 @@ function DemoPost({ s, readings, track }: { s: Streak; readings: Reading[]; trac
       <p className="form-label text-red">The demo writer&apos;s desk</p>
       <p className="mt-1 text-[15px] text-ink-2">Choose what the demo writer hands in today. Open each page first: that is exactly what the validators fetch.</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-3">
-        {CHOICES.map((c) => {
-          const url = postUrl(c.key, s.today);
-          const done = !!url && used.has(url);
-          return (
-            <div key={c.key} className="border border-grid p-2">
-              <Button size="sm" variant={c.key === "garden" ? "green" : c.key === "off" ? "red" : "black"} block disabled={busy || !url || done} onClick={() => void post(c.key)}>
-                {c.label}
-              </Button>
-              <p className="mt-1 text-[13px] text-ink-3">{!url ? "no yesterday on day 1" : done ? "already handed in" : c.expect}</p>
-              {url && (
-                <a className="link text-[13px]" href={url} target="_blank" rel="noreferrer">
-                  open the page
-                </a>
-              )}
-            </div>
-          );
-        })}
+        {examplePages(s.today, used).map((x) => (
+          <div key={x.key} className="border border-grid p-2">
+            <Button size="sm" variant={x.key === "garden" ? "green" : x.key === "off" ? "red" : "black"} block disabled={busy || !x.ready} onClick={() => void post(x.key)}>
+              {x.label}
+            </Button>
+            <p className="mt-1 text-[13px] text-ink-3">{x.note}</p>
+            {x.url && (
+              <a className="link text-[13px]" href={x.url} target="_blank" rel="noreferrer">
+                open the page
+              </a>
+            )}
+          </div>
+        ))}
       </div>
       {note && <p className="marker mt-2 text-[16px]">{note}</p>}
     </section>
@@ -275,6 +293,14 @@ function ReadingCard({ s, r, me, now, send, busy }: { s: Streak; r: Reading; me:
             if (!problem) send({ fn: "appeal", args: [r.id, reason.trim()], label: `Appeal ${r.id}`, judged: true, stake });
           }}
         >
+          <p className="text-[14px] text-ink-3">Use one of these only if it is true of this post, or write your own:</p>
+          <div className="mt-1 mb-3 grid justify-items-start gap-1.5">
+            {REASONS[r.outcome === "kept" ? "cause" : "writer"].map((x) => (
+              <button key={x} type="button" className="link text-left text-[14.5px]" onClick={() => setReason(x)}>
+                {x}
+              </button>
+            ))}
+          </div>
           <label className="form-label" htmlFor={`why-${r.id}`}>
             Why the reading is wrong, in one line
           </label>
