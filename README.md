@@ -25,7 +25,7 @@ Each question gives one letter of the mask:
 | **kept** | `MS` | the day's stake back to the writer once the 10-minute appeal window closes |
 | **not kept** | `N?` or `?F` | the day stays open; the writer may post another page that day (3 readings a day) |
 | **unclear** | anything else | nothing moves; the day stays open |
-| **repeat** | page text this streak already read | nothing is asked |
+| **repeat** | page text this streak already read | the post does not count; the day stays open |
 
 Validators agree only on the whole value: mask and fingerprint, by exact equality.
 
@@ -72,12 +72,14 @@ One run of `tests/on_chain/smoke.mjs` on Studio (chain 61999), contract
 and kept its day; the same text under a second address was a repeat; a Persian
 entry read `MS`; the day with no post was marked missed and its stake went to
 the cause. The script was stopped while waiting for the last day to end and
-resumed from its state file. The contract ended holding and owing nothing.
+resumed from its state file. After the run only two sentences of the contract were
+corrected (what it says about a repeat: the text is read, then not counted); no logic changed, and the site's
+contract carries the corrected text. The contract ended holding and owing nothing.
 
 ## The site
 
 `web/` is the Next.js site (a wall calendar: each day a square, kept days ringed, missed days crossed out). It
-reads contract `0x5D85984aB7AD88F85C388Ff89659ef3EF7A1B696`. A demo writer, derived on the server from
+reads contract `0x0ca29EdD65855713CEcd425ae14ac4a44D4C690D`. A demo writer, derived on the server from
 `DEMO_KEY`, signs only `deposit`, `open_streak` (its fixed garden-diary goal, with the asking visitor as the
 cause) and `check_in` with one of the fixed pages in [`posts/demo/`](posts/demo/) at a pinned commit. The
 visitor chooses which page it hands in each day: a real entry, a post off the goal, or yesterday's text under

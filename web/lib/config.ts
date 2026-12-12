@@ -1,7 +1,7 @@
 // Site settings: the Streak contract the site reads, the name it introduces itself with, and the repository.
 // NEXT_PUBLIC_CONTRACT overrides CONTRACT for a deploy that points at another one.
 
-export const CONTRACT = "0x5D85984aB7AD88F85C388Ff89659ef3EF7A1B696";
+export const CONTRACT = "0x0ca29EdD65855713CEcd425ae14ac4a44D4C690D";
 
 export const SITE_NAME = "Streak";
 export const SITE_TAGLINE = "Write every day, or your stake goes to a cause.";

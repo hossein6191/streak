@@ -10,7 +10,7 @@ const STEPS: [string, string][] = [
   ["Every validator fetches the page itself", "Each one downloads the page, keeps only the text a visitor would read (no scripts or styles), and fingerprints it. A page too short for the writer's own minimum is refused."],
   ["Two questions, each in both orders", "Does the page hold writing that meets the goal? Is it real prose, not filler? Each is asked with the goal first and again with the page first. A letter counts only when both orders agree."],
   ["Two letters decide", "MS (met, substantive): the day is kept. N or F anywhere: not kept, and the writer may post again that day. Anything else is unclear and nothing moves. Validators must give the same two letters exactly."],
-  ["The same text counts once", "If the fingerprint matches a page this streak already counted, under any address, nothing is asked: the post is a repeat."],
+  ["The same text counts once", "If the fingerprint matches a page this streak already read, under any address, the post is a repeat: it does not count, whatever the letters say."],
   ["One appeal each way", "For ten minutes the cause may appeal a kept day and the writer a not-kept one, staking a quarter of the day's stake. The same page is read again with the reason as one side's argument; a better result for the appellant replaces the first and returns the stake, otherwise the stake goes to the other side."],
   ["Missed days", "Once a day has ended with no kept post, anyone may mark it missed: its stake goes to the cause's credit. The writer can never be their own cause."],
 ];

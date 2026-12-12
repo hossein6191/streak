@@ -22,7 +22,7 @@ in each order (GOAL first, then PAGE first):
     MS         kept       the day's stake comes back once the appeal window closes
     N? or ?F   not kept   the day stays open: the writer may name another page that day
     else       unclear    nothing moves; the day stays open
-    repeat     the page reads as a page this streak already counted, under any address: nothing is asked
+    repeat     the page reads as a page this streak already counted, under any address: it does not count
 
 Before anything is fetched, code checks the address is under the prefix and
 has not been read for this streak, and the page must hold at least the
@@ -123,7 +123,7 @@ WHY = {
     O_NOT_KEPT: "in both orders the page does not meet the goal, or holds filler: the day stays open, and the writer "
                 "may name another page while it lasts",
     O_UNCLEAR: "the askings did not settle on one reading: nothing moved and the day stays open",
-    O_REPEAT: "the page reads exactly as a page this streak already read: it is not a new post, and nothing was asked",
+    O_REPEAT: "the page reads exactly as a page this streak already read: it is not a new post, so it does not count",
 }
 
 

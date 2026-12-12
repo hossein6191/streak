@@ -26,7 +26,7 @@ const OUTCOME: Record<string, string> = {
   kept: "Meets the goal and is real prose: the day is kept.",
   not_kept: "Does not meet the goal, or is filler: the day stays open for another post.",
   unclear: "The two orders did not agree. Nothing moved; the day stays open.",
-  repeat: "This text was already counted for this streak, under another address. Nothing was asked.",
+  repeat: "This streak already read this exact text under another address, so it does not count. The day stays open.",
 };
 
 export function StreakView({ id }: { id: string }) {
