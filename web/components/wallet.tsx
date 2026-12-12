@@ -614,14 +614,14 @@ export function WalletButton() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex h-9 max-w-full items-center gap-2 rounded-sm border-[1.5px] border-ink-3 bg-paper px-3 text-[13px] whitespace-nowrap hover:bg-paper-2"
+        className="flex h-9 max-w-full items-center gap-2 rounded-sm border-[1.5px] border-ink-3 bg-paper px-3 text-[13px] text-ink whitespace-nowrap hover:bg-paper-2"
       >
         <span aria-hidden="true" className={"size-2.5 shrink-0 rounded-full " + (w.onStudio ? "bg-ok" : "bg-no")} />
         <span className="mono">{shortAddress(w.address)}</span>
         <span className="mono hidden text-ink-3 sm:inline">{formatGen(w.balanceAtto)}</span>
       </button>
       {open && (
-        <div role="menu" className="slip absolute right-0 z-50 mt-1.5 flex w-64 max-w-[calc(100vw-2rem)] flex-col gap-0.5 p-1.5 text-sm">
+        <div role="menu" className="slip absolute right-0 z-50 mt-1.5 flex w-64 max-w-[calc(100vw-2rem)] flex-col gap-0.5 p-1.5 text-sm text-ink">
           <div className="px-2 py-1 text-xs text-ink-3">{w.onStudio ? "GenLayer Studio · 61999" : `On ${chainName(w.chainId)}`}</div>
           <div className="px-2 pb-1 text-xs text-ink-3 sm:hidden">
             Balance <span className="mono text-ink">{formatGen(w.balanceAtto)}</span>
